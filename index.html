@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mannuella 🤍</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI,sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  transition:0.5s;
+}
+
+.rosa{
+  background:linear-gradient(135deg,#ff4d88,#ff99cc);
+}
+
+#senhaTela,#intro{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:20;
+}
+
+#senhaTela{background:#111;}
+#intro{background:linear-gradient(135deg,#ff4d88,#ff99cc);display:none;}
+
+#site{display:none;padding-bottom:80px;}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+
+button{
+  background:#ff4d88;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:20px;
+  cursor:pointer;
+  margin:6px;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+#contador{
+  margin:15px;
+  background:#111;
+  padding:12px;
+  border-radius:15px;
+  display:inline-block;
+  font-size:14px;
+}
+
+#nomeMusica{
+  margin-top:8px;
+  font-size:13px;
+  opacity:0.8;
+}
+
+.container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:30px;
+  padding:20px;
+}
+
+.card{
+  width:90%;
+  max-width:350px;
+  background:#111;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.card img{width:100%;}
+.card p{padding:15px;font-size:14px;}
+
+.coracao{
+  position:fixed;
+  bottom:-20px;
+  animation:subir 6s linear infinite;
+}
+@keyframes subir{
+  to{transform:translateY(-100vh);opacity:0;}
+}
+
+#botaoSecreto{display:none;}
+
+#finalTela{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:30;
+}
+</style>
+</head>
+
+<body>
+
+<div id="senhaTela">
+<h2>Digite a palavra mágica 🤍</h2>
+<input type="password" id="senha">
+<button onclick="verificarSenha()">Entrar</button>
+</div>
+
+<div id="intro">
+<h1>Eu fiz isso pra você 🤍</h1>
+<button onclick="entrar()">Começar</button>
+</div>
+
+<div id="site">
+
+<h1 id="titulo"></h1>
+<div id="contador"></div>
+<div id="nomeMusica"></div>
+
+<div>
+<button onclick="toggleMusic()">🎵 Play/Pause</button>
+<button onclick="proximaMusica()">⏭ Próxima</button>
+<button onclick="mensagemSurpresa()">💌 Surpresa</button>
+<button onclick="explodirFlores()">🌸 Flores</button>
+<button onclick="toggleModo()">🎨 Alternar Modo</button>
+<button onclick="telaFinal()">🎬 Final</button>
+<button id="botaoSecreto" onclick="mensagemSecreta()">🤍 Botão secreto</button>
+</div>
+
+<div class="container">
+<div class="card"><img src="manu1.jpg"><p>Desde o primeiro momento… era você.</p></div>
+<div class="card"><img src="manu2.jpg"><p>Seu sorriso ilumina meus dias.</p></div>
+<div class="card"><img src="manu3.jpg"><p>Você é meu lugar seguro.</p></div>
+<div class="card"><img src="manu4.jpg"><p>Com você tudo fica mais leve.</p></div>
+<div class="card"><img src="manu5.jpg"><p>Eu escolheria você mil vezes.</p></div>
+<div class="card"><img src="manu6.jpg"><p>Seu olhar é minha paz.</p></div>
+<div class="card"><img src="manu7.jpg"><p>Eu te amo mais do que palavras explicam.</p></div>
+</div>
+
+</div>
+
+<div id="finalTela">
+<h1>Eu te amo infinitamente 🤍</h1>
+<button onclick="voltar()">Voltar</button>
+</div>
+
+<audio id="bgMusic"></audio>
+
+<script>
+
+const music=document.getElementById("bgMusic");
+const nomeMusica=document.getElementById("nomeMusica");
+
+const playlist=[
+  {file:"itsyou.mp3",nome:"🎶 It's You"},
+  {file:"praela.mp3",nome:"🎶 Pra Ela"}
+];
+
+let musicaAtual=0;
+const startDate=new Date("2024-12-10T00:00:00");
+
+/* Senha */
+function verificarSenha(){
+  if(document.getElementById("senha").value.toLowerCase()==="amor"){
+    document.getElementById("senhaTela").style.display="none";
+    document.getElementById("intro").style.display="flex";
+  }else alert("Palavra incorreta 🤍");
+}
+
+/* Entrar */
+function entrar(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("site").style.display="block";
+  digitarTexto();
+  atualizarContador();
+  tocarMusica();
+  setTimeout(()=>{document.getElementById("botaoSecreto").style.display="inline-block";},8000);
+}
+
+/* Música */
+function tocarMusica(){
+  music.src=playlist[musicaAtual].file;
+  nomeMusica.innerHTML=playlist[musicaAtual].nome;
+  music.play().catch(()=>{});
+}
+
+function toggleMusic(){
+  if(music.paused) music.play();
+  else music.pause();
+}
+
+function proximaMusica(){
+  musicaAtual++;
+  if(musicaAtual>=playlist.length) musicaAtual=0;
+  tocarMusica();
+}
+
+music.addEventListener("ended",()=>{
+  proximaMusica();
+});
+
+/* Digitação */
+function digitarTexto(){
+  const texto="Mannuella, você é o amor da minha vida 🤍";
+  let i=0;
+  const titulo=document.getElementById("titulo");
+  titulo.innerHTML="";
+  const intervalo=setInterval(()=>{
+    titulo.innerHTML+=texto.charAt(i);
+    i++;
+    if(i>=texto.length) clearInterval(intervalo);
+  },70);
+}
+
+/* Contador */
+function atualizarContador(){
+  const agora=new Date();
+  const diff=agora-startDate;
+  const dias=Math.floor(diff/(1000*60*60*24));
+  const horas=Math.floor((diff/(1000*60*60))%24);
+  const minutos=Math.floor((diff/(1000*60))%60);
+  const segundos=Math.floor((diff/1000)%60);
+
+  document.getElementById("contador").innerHTML=
+  `💞 Desde 10/12/2024 estamos juntos há <br>
+  <strong>${dias}</strong> dias,
+  <strong>${horas}</strong> horas,
+  <strong>${minutos}</strong> minutos e
+  <strong>${segundos}</strong> segundos 🤍`;
+
+  if(dias>=365) fogos();
+}
+setInterval(atualizarContador,1000);
+
+/* Surpresas */
+function mensagemSurpresa(){alert("Você é minha melhor escolha 🤍");}
+function mensagemSecreta(){alert("Eu quero todos os meus futuros com você.");}
+
+/* Flores */
+function explodirFlores(){
+  for(let i=0;i<40;i++){
+    let f=document.createElement("div");
+    f.innerHTML="🌸";
+    f.style.position="fixed";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    f.style.fontSize="25px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),4000);
+  }
+}
+
+/* Corações */
+setInterval(()=>{
+  let c=document.createElement("div");
+  c.className="coracao";
+  c.innerHTML="❤";
+  c.style.left=Math.random()*100+"vw";
+  c.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+},900);
+
+/* Modo */
+function toggleModo(){
+  document.body.classList.toggle("rosa");
+}
+
+/* Fogos */
+function fogos(){
+  for(let i=0;i<60;i++){
+    let f=document.createElement("div");
+    f.innerHTML="✨";
+    f.style.position="fixed";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    f.style.fontSize="20px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),3000);
+  }
+}
+
+/* Final */
+function telaFinal(){
+  document.getElementById("finalTela").style.display="flex";
+}
+function voltar(){
+  document.getElementById("finalTela").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
